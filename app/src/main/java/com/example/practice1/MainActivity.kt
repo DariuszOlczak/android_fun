@@ -1,47 +1,34 @@
 package com.example.practice1
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.practice1.ui.theme.Practice1Theme
+import android.content.Intent;
+import android.widget.Button;
+import androidx.appcompat.app.AppCompatActivity;
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            Practice1Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
-        }
-    }
-}
+        super.onCreate(savedInstanceState);
+        // Setting main layout at display
+        setContentView(R.layout.activity_main);
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+        // Goal Button
+        val goalButton = findViewById<Button>(R.id.goalButton);
+        goalButton.setOnClickListener{
+                //Create intent to open goal activity
+                val intent = Intent(this, GoalActivity::class.java);
+                // Start activity
+                startActivity(intent);
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Practice1Theme {
-        Greeting("Android")
+        };
+
+        // Achieved Button
+        val achievedButton = findViewById<Button>(R.id.achievedButton);
+        achievedButton.setOnClickListener{
+                // Create intent
+                val intent = Intent(this, AchievedActivity::class.java);
+                startActivity(intent);
+
+        };
+
     }
 }
