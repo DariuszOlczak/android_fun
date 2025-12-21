@@ -135,13 +135,20 @@
         tools:layout_editor_absoluteX="174dp"
         tools:layout_editor_absoluteY="77dp" />
 
-    <EditText
-        android:id="@+id/editTextText2"
+    <RadioButton
+        android:id="@+id/radioButton6"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:ems="10"
-        android:inputType="text"
-        android:text="Name"
-        tools:layout_editor_absoluteX="174dp"
+        android:text="RadioButton"
+        tools:layout_editor_absoluteX="141dp"
         tools:layout_editor_absoluteY="122dp" />
+
+    <RadioButton
+        android:id="@+id/radioButton7"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="RadioButton"
+        tools:layout_editor_absoluteX="259dp"
+        tools:layout_editor_absoluteY="122dp" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
